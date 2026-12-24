@@ -1,16 +1,13 @@
-# React + Vite
+# Two-step login • React client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Start the Django API using the [project guide](../README.md). From this folder, run `npm ci` and `npm run dev` and open the Vite URL.
 
-Currently, two official plugins are available:
+## Follow a login
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. [Login](src/pages/Login.jsx) submits the credentials for a disposable account.
+2. [OTP](src/pages/OTP.jsx) submits the challenge token and current code.
+3. [Dashboard](src/pages/Dashboard.jsx) is the page to inspect after successful verification.
 
-## React Compiler
+The [Axios client](src/services/api.js) uses `http://127.0.0.1:8000/api/`. If the second request returns 404, compare the trailing slash in the OTP component with the [backend routes](../backend/accounts/urls.py). A routing error is distinct from an invalid code.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Keep tokens and codes out of issue reports. Record the request path, status and screen state instead.
